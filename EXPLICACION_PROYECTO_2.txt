@@ -1,0 +1,24 @@
+PROYECTO 2: SISTEMA DE VENTA SIMPLE
+
+Punto II.1.11:
+Arquitectura de Servicios y Gestión de Transacciones en Procesos de Negocio.
+
+Este sistema permite registrar una venta de un producto.
+
+Cuando el usuario presiona el botón Registrar Venta, el sistema ejecuta varias operaciones:
+
+1. Registra la venta en la tabla ventas.
+2. Registra el detalle en la tabla detalle_venta.
+3. Descuenta el stock del producto en la tabla productos.
+
+Estas operaciones se realizan dentro de una transacción.
+
+Una transacción permite que todas las operaciones se ejecuten correctamente.
+Si una operación falla, el sistema cancela todo usando rollback.
+
+Ejemplo:
+Si no hay stock suficiente, no se registra la venta y no se descuenta ningún producto.
+
+Conclusión:
+Este proyecto demuestra cómo una acción del usuario puede activar varias operaciones en la base de datos de forma segura mediante transacciones.
+Además, el sistema muestra una tabla de Productos y Stock Actual para comprobar que, al registrar una venta, el stock del producto se descuenta automáticamente.

@@ -1,0 +1,16 @@
+RESUMEN – PROYECTO 2
+
+Este proyecto se llama Sistema de Venta Simple y fue desarrollado para explicar el punto II.1.11: Arquitectura de Servicios y Gestión de Transacciones en Procesos de Negocio.
+
+El sistema permite registrar una venta de un producto.
+
+Cuando el usuario presiona Registrar Venta, el sistema realiza tres operaciones:
+1. guarda la venta,
+2. guarda el detalle,
+3. descuenta el stock.
+
+Estas operaciones se realizan dentro de una transacción.
+Si alguna falla, el sistema cancela todo usando rollback.
+
+En conclusión, este proyecto demuestra cómo una acción del usuario puede ejecutar varias operaciones en la base de datos de forma segura.
+Además, el sistema muestra el stock actual de los productos, permitiendo verificar que al registrar una venta se descuenta automáticamente la cantidad vendida.

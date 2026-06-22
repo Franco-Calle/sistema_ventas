@@ -1,0 +1,63 @@
+GUÍA DE EXPOSICIÓN – PROYECTO 2
+SISTEMA DE VENTA SIMPLE
+
+1. PRESENTACIÓN DEL PROYECTO
+Buenos días. En esta exposición presentaré el Proyecto 2 correspondiente al punto II.1.11: Arquitectura de Servicios y Gestión de Transacciones en Procesos de Negocio.
+
+El proyecto desarrollado se llama Sistema de Venta Simple y su función es registrar ventas de productos de forma segura.
+
+2. OBJETIVO DEL PROYECTO
+El objetivo del sistema es demostrar cómo una acción del usuario puede ejecutar varias operaciones en la base de datos mediante una transacción, asegurando la integridad de la información.
+
+3. QUÉ HACE EL SISTEMA
+El sistema permite:
+- Seleccionar un producto
+- Ingresar una cantidad
+- Registrar la venta
+- Mostrar las ventas registradas
+- Descontar el stock automáticamente
+
+4. QUÉ ES UNA TRANSACCIÓN
+Una transacción es un conjunto de operaciones que se ejecutan como una sola unidad.
+Si todas salen bien, se guardan los cambios.
+Si una falla, se cancelan todas.
+
+5. CÓMO FUNCIONA EN ESTE PROYECTO
+Cuando el usuario presiona el botón Registrar Venta, el sistema realiza tres operaciones:
+
+a) Inserta una fila en la tabla ventas.
+b) Inserta una fila en la tabla detalle_venta.
+c) Descuenta el stock del producto en la tabla productos.
+
+Estas tres operaciones se ejecutan dentro de una transacción.
+
+6. QUÉ PASA SI HAY UN ERROR
+Si el producto no tiene stock suficiente, el sistema genera un error y ejecuta rollback.
+Eso significa que:
+- no se registra la venta,
+- no se registra el detalle,
+- no se modifica el stock.
+
+7. TABLAS DEL PROYECTO
+El proyecto usa estas tablas:
+- productos
+- ventas
+- detalle_venta
+
+8. ARCHIVOS DEL PROYECTO
+- index.php → muestra el formulario y la lista de ventas
+- conexion.php → conecta con la base de datos
+- registrar_venta.php → procesa la venta y ejecuta la transacción
+- EXPLICACION_PROYECTO_2.txt → explicación resumida del proyecto
+
+9. TECNOLOGÍAS UTILIZADAS
+- PHP
+- MySQL
+- phpMyAdmin
+- Bootstrap
+- XAMPP
+- Visual Studio Code
+
+10. CONCLUSIÓN
+Este proyecto demuestra cómo una sola acción del usuario puede desencadenar varias operaciones relacionadas en la base de datos de forma segura, usando transacciones para proteger la integridad de la información.
+- Muestra el stock actual de los productos para verificar el cambio después de registrar una venta.
